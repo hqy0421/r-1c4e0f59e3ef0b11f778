@@ -52,7 +52,13 @@ export class SessionEvidence {
 
   page(path) {
     const route = this.manifest.tree.get(path);
-    const dependencies = this.manifest.graph.closure(route.entry);
+    const frameEntries = this.manifest.frameCatalog
+      .forPath(route.path)
+      .map(frame => frame.entry);
+    const dependencies = [...new Set([
+      ...this.manifest.graph.closure(route.entry),
+      ...frameEntries.flatMap(id => this.manifest.graph.closure(id)),
+    ])];
     const records = dependencies.map(id => this.deliveries.get(id));
     return {
       route,
@@ -60,6 +66,7 @@ export class SessionEvidence {
       confirmed: records.filter(row => row.state === 'confirmed'),
       missing: records.filter(row => row.state !== 'confirmed'),
       bytes: this.manifest.graph.weight(dependencies),
+      frames: frameEntries,
     };
   }
 

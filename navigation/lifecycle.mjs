@@ -1,7 +1,54 @@
+import { pathFromAddress, routeAddress } from '../catalog/paths.mjs';
 import { materializePage, ReadingCursor } from './reader.mjs';
+import { FrameHost } from './frames.mjs';
+
+export class AddressHistory {
+  constructor(window, onRestore, onError) {
+    this.window = window;
+    this.onRestore = onRestore;
+    this.onError = onError;
+    this.sequence = 0;
+    this.listener = () => {
+      try {
+        const path = this.read();
+        Promise.resolve(this.onRestore(path)).catch(this.onError);
+      } catch (error) {
+        this.onError(error);
+      }
+    };
+    window.addEventListener('popstate', this.listener);
+  }
+
+  read() {
+    return pathFromAddress(this.window.location.href);
+  }
+
+  write(path, mode) {
+    if (mode === 'restore') return;
+    const url = routeAddress(this.window.location.href, path);
+    const history = this.window.history;
+    const state = {
+      routeLoom: true,
+      serial: ++this.sequence,
+      path,
+    };
+    if (mode === 'replace' || url === this.window.location.href) {
+      history.replaceState(state, '', url);
+    } else {
+      history.pushState(state, '', url);
+    }
+  }
+
+  dispose() {
+    this.window.removeEventListener('popstate', this.listener);
+  }
+}
 
 export class RouteNavigator {
-  constructor({ manifest, loader, history, specimen, journal, changed }) {
+  constructor({
+    manifest, loader, history, specimen, journal, changed,
+    frameHost = null, frameCatalog = null,
+  }) {
     this.manifest = manifest;
     this.loader = loader;
     this.history = history;
@@ -12,6 +59,14 @@ export class RouteNavigator {
     this.pending = null;
     this.sequence = 0;
     this.cursor = null;
+    this.frames = frameHost ?? new FrameHost({
+      manifest,
+      loader,
+      specimen,
+      catalog: frameCatalog ?? undefined,
+      changed,
+    });
+    this.frameHost = this.frames;
   }
 
   async open(path, mode = 'push') {
@@ -33,7 +88,19 @@ export class RouteNavigator {
         this.journal.finish(visit, 'superseded');
         return null;
       }
-      const page = materializePage(route, module, this.specimen, tree);
+      // Every frame attached to a prefix on this route's lineage must be ready
+      // before the address is committed and the page is presented. The ticket
+      // callback keeps a slow old branch from committing its frames after a
+      // newer branch has moved on.
+      const presentation = await this.frames.present(route.path, {
+        reason: 'read-frames',
+        isCurrent: () => ticket === this.sequence,
+      });
+      if (ticket !== this.sequence || presentation === null) {
+        this.journal.finish(visit, 'superseded');
+        return null;
+      }
+      const page = materializePage(route, module, this.specimen, tree, presentation.frames);
       this.history.write(route.path, mode);
       this.current = page;
       this.cursor = new ReadingCursor(page);
@@ -57,5 +124,9 @@ export class RouteNavigator {
     const route = this.current.neighbors[direction];
     if (!route) return Promise.resolve(null);
     return this.open(route.path);
+  }
+
+  dispose() {
+    this.frames?.dispose?.();
   }
 }

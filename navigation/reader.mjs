@@ -1,4 +1,4 @@
-function normalizeTable(input) {
+export function normalizeTable(input) {
   if (!input || !Array.isArray(input.columns) || !Array.isArray(input.rows)) {
     throw new Error('Page reader returned an incomplete table');
   }
@@ -17,7 +17,7 @@ function normalizeTable(input) {
   };
 }
 
-export function materializePage(route, module, specimen, tree) {
+export function materializePage(route, module, specimen, tree, frames = []) {
   const content = module.readPage(specimen);
   const sections = content.sections.map(section => ({
     title: String(section.title),
@@ -36,6 +36,7 @@ export function materializePage(route, module, specimen, tree) {
     lineage: tree.lineage(route.path),
     children: tree.children(route.path),
     neighbors: tree.neighbors(route.path),
+    frames: Array.isArray(frames) ? frames : [],
   };
 }
 

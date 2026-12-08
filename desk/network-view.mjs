@@ -3,6 +3,7 @@ import {
 } from './elements.mjs';
 import { SessionEvidence } from '../evidence/receipts.mjs';
 import { inspectAttempts } from '../evidence/dispatch.mjs';
+import { frameLifecyclePanel } from './frame-view.mjs';
 
 function timeline(waterfall) {
   const frame = element('div', { className: 'waterfall' });
@@ -77,6 +78,7 @@ export function networkView(desk, run) {
     table(['Visit', 'From', 'To', 'History', 'Entry state', 'Result', 'Elapsed'], visitRows, 'Page lifecycle'),
     table(['Entry', 'Requested by', 'Result', 'Start', 'Finish', 'Observed in closure', 'Body'],
       importRows, 'Dynamic imports'),
+    frameLifecyclePanel(desk.reader?.frames),
     note('Browser intervals use the document time origin. Server durations are measured independently.'),
   );
 }

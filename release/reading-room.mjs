@@ -51,7 +51,13 @@ export class EditionReadingRoom {
     };
   }
 
-  open(path, materialized) {
+  framePlan(path) {
+    // The published volume frames applicable to this edition page, in the same
+    // shallowest-first lineage order as the live navigator's FrameHost plan.
+    return this.directory.framesForPath(path);
+  }
+
+  open(path, materialized, frames = []) {
     const frame = this.frame(path);
     if (materialized.path !== frame.leaf.path) {
       throw new Error('Opened content belongs to a different edition page');
@@ -61,6 +67,7 @@ export class EditionReadingRoom {
       lineage: frame.lineage,
       children: frame.children,
       neighbors: frame.neighbors,
+      frames: Array.isArray(frames) ? frames : [],
     };
     this.cursor = new ReadingCursor(this.active);
     return this.active;

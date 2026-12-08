@@ -112,3 +112,77 @@ caption { text-align: left; font-weight: 600; padding: .45rem 0; }
   aside .controls { display: flex; }
   header { flex-wrap: wrap; }
 }
+
+/* Volume / fascicle reading frames */
+.reading-frames {
+  margin: 1.6rem 0;
+  padding: 1rem 1.1rem 1.2rem;
+  border: 1px solid #b9c2ac;
+  border-left: 5px solid #346451;
+  background: #f1f3e8;
+}
+.reading-frames > h2 {
+  margin: 0 0 .8rem;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #346451;
+}
+.frames-stack { display: grid; gap: 1.1rem; }
+.reading-frame {
+  background: #fffef8;
+  border: 1px solid #c8cebd;
+  padding: .9rem 1.1rem 1.1rem;
+  box-shadow: 0 1px 0 rgba(36, 62, 57, .06);
+}
+.reading-frame[data-frame-ready="false"] { opacity: .65; }
+.frame-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #d4d6ca;
+  padding-bottom: .45rem;
+  margin-bottom: .55rem;
+}
+.frame-head h2 { margin: 0; font-size: 1.32rem; color: #243e39; }
+.frame-tag {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: .82rem;
+  color: #fff9e9;
+  background: #346451;
+  border-radius: .18rem;
+  padding: .12rem .5rem;
+  white-space: nowrap;
+}
+.frame-summary { color: #425049; margin: .35rem 0 .6rem; }
+.frame-section { margin: .7rem 0; }
+.frame-section h3 { margin: .5rem 0 .25rem; color: #2f5547; }
+.frame-lifecycle .frame-active-list { display: flex; flex-wrap: wrap; gap: .45rem; margin: .5rem 0; }
+.frame-active-chip {
+  background: #dce5d8;
+  border: 1px solid #9db39a;
+  border-radius: 999px;
+  padding: .1rem .65rem;
+  font-size: .82rem;
+}
+.frame-exit-log { list-style: none; margin: .6rem 0 0; padding: 0; }
+.frame-exit-row {
+  display: flex;
+  gap: .8rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  border-bottom: 1px dashed #ced3c5;
+  padding: .25rem 0;
+  font-size: .88rem;
+}
+.frame-exit-code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: .78rem;
+  color: #83401f;
+  background: #f0e2d6;
+  border-radius: .15rem;
+  padding: .05rem .4rem;
+}
+.frame-exit-reason { color: #495950; }

@@ -33,6 +33,10 @@ async function emit(id) {
   return asset;
 }
 for (const route of catalogue.routes) await emit(route.entry);
+// Reading frames declare their own independent modules and are emitted through
+// the same content-hash pipeline as page chunks so allocation and evidence can
+// treat their requests exactly like route closures.
+for (const frame of catalogue.frames ?? []) await emit(frame.entry);
 const files = await readdir(path.join(root, 'chunks'));
 if (files.filter(name => name.endsWith('.mjs')).length !== assets.size) {
   throw new Error('Unpublished archive chunk');

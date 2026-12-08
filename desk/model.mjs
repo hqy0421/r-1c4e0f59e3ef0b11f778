@@ -4,6 +4,7 @@ import { ArchiveLoader } from '../navigation/loader.mjs';
 import { AddressHistory } from '../navigation/history.mjs';
 import { RouteNavigator } from '../navigation/lifecycle.mjs';
 import { materializePage } from '../navigation/reader.mjs';
+import { materializeFrameView } from '../navigation/frames.mjs';
 import { VisitJournal } from '../evidence/journal.mjs';
 import { TimingCollector, describeWaterfall } from '../evidence/timings.mjs';
 import { PreloadDesk } from '../scheduling/batches.mjs';
@@ -68,6 +69,7 @@ export class ReadingDesk {
     });
     this.preload = new PreloadDesk(this.manifest, this.loader, () => this.refresh());
     this.selection = new ReleaseSelection(this.manifest.tree);
+    this.window.__routeLoom = this;
     await this.reader.start();
     await this.capture();
   }
@@ -159,9 +161,20 @@ export class ReadingDesk {
     const turn = ++this.editionTurn;
     const module = await this.loader.load(page.entry, 'edition');
     if (room !== this.issued || turn !== this.editionTurn) return null;
+    // Published frames are loaded through the same ArchiveLoader (and therefore
+    // the same delivery evidence) as the page module, one by one in lineage
+    // order; a newer edition turn aborts before anything is presented.
+    const frames = [];
+    for (const plan of room.framePlan(path)) {
+      const frameModule = await this.loader.load(plan.entry, 'edition-frame:' + plan.id, {
+        reader: 'readFrame',
+      });
+      if (room !== this.issued || turn !== this.editionTurn) return null;
+      frames.push(materializeFrameView(plan, frameModule, this.specimen, { path }));
+    }
     const tree = this.manifest.tree;
-    const document = materializePage(tree.get(page.path), module, this.specimen, tree);
-    room.open(page.path, document);
+    const document = materializePage(tree.get(page.path), module, this.specimen, tree, frames);
+    room.open(page.path, document, frames);
     this.setTab('issued');
     await this.capture();
     return room.active;
@@ -180,6 +193,7 @@ export class ReadingDesk {
   dispose() {
     this.history?.dispose();
     this.timing?.dispose();
+    this.reader?.dispose?.();
     if (this.frame !== null) this.window.cancelAnimationFrame(this.frame);
   }
 }

@@ -1,6 +1,7 @@
 import {
   element, heading, note, button, routeButton, field, table, metrics, form, panel,
 } from './elements.mjs';
+import { framesView } from './frame-view.mjs';
 
 export function readingTable(cursor, refresh, run) {
   const view = cursor.window();
@@ -66,6 +67,7 @@ export function readerView(desk, run) {
     heading(page.title, 1),
     element('p', { className: 'lead', text: page.summary }),
     metrics(page.metrics),
+    framesView(page.frames),
     ...text,
     children.length ? element('ul', { className: 'cards' }, children) : null,
     readingTable(desk.reader.cursor, () => desk.refresh(), run),

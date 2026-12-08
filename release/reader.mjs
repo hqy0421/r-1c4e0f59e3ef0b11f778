@@ -1,3 +1,5 @@
+import { containsPath, pathSegments, routePath } from '../catalog/paths.mjs';
+
 export class IssuedDirectory {
   constructor(edition) {
     this.edition = edition;
@@ -12,6 +14,12 @@ export class IssuedDirectory {
       this.routes.set(page.path, page);
     }
     for (const page of this.routes.values()) this.validatePage(page);
+    this.frames = new Map();
+    for (const frame of edition.frames ?? []) {
+      this.validateFrame(frame);
+      if (this.frames.has(frame.id)) throw new Error('Repeated edition frame');
+      this.frames.set(frame.id, frame);
+    }
   }
 
   validatePage(page) {
@@ -37,6 +45,41 @@ export class IssuedDirectory {
     if (reachable.size !== listed.size) {
       throw new Error('Unreachable dependency in ' + page.path);
     }
+  }
+
+  validateFrame(frame) {
+    const prefix = routePath(frame.prefix);
+    const entry = this.modules.get(frame.entry);
+    if (!entry) throw new Error('Edition frame ' + frame.id + ' is missing its module');
+    const listed = new Set(frame.imports ?? [frame.entry]);
+    if (!listed.has(frame.entry)) {
+      throw new Error('Edition frame ' + frame.id + ' does not list its entry');
+    }
+    const reachable = new Set();
+    const pending = [frame.entry];
+    while (pending.length) {
+      const id = pending.pop();
+      if (reachable.has(id)) continue;
+      reachable.add(id);
+      const module = this.modules.get(id);
+      if (!module || !listed.has(id)) {
+        throw new Error('Incomplete edition frame module ' + id + ' for ' + frame.id);
+      }
+      pending.push(...module.imports);
+    }
+    if (reachable.size !== listed.size) {
+      throw new Error('Unreachable frame dependency in ' + frame.id);
+    }
+    return prefix;
+  }
+
+  framesForPath(path) {
+    const key = routePath(path);
+    return [...this.frames.values()]
+      .filter(frame => containsPath(frame.prefix, key))
+      .sort((a, b) =>
+        pathSegments(a.prefix).length - pathSegments(b.prefix).length
+        || a.id.localeCompare(b.id));
   }
 
   roots() {

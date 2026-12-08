@@ -47,9 +47,11 @@ export function examineEdition(manifest, draft, materials) {
     limits,
     issues,
     pages,
+    frames: allocation.frames,
     assets: allocation.rows,
     bytes: allocation.bytes,
     sharedBytes: allocation.sharedBytes,
+    frameBytes: allocation.frameBytes,
     evidence: evidence.totals(),
   };
 }

@@ -16,6 +16,14 @@ export function compileEdition(manifest, decision, identity) {
       imports: [...manifest.graph.closure(page.entry)],
     };
   });
+  const frames = (decision.frames ?? []).map(frame => ({
+    id: frame.id,
+    prefix: frame.prefix,
+    title: frame.title,
+    entry: frame.entry,
+    file: manifest.graph.asset(frame.entry).file,
+    imports: [...manifest.graph.closure(frame.entry)],
+  }));
   return {
     format: 1,
     edition: identity.id,
@@ -23,12 +31,14 @@ export function compileEdition(manifest, decision, identity) {
     build: manifest.build,
     session: identity.session,
     navigation,
+    frames,
     assets: decision.assets.map(asset => ({
       id: asset.id,
       file: asset.file,
       bytes: asset.bytes,
       consumers: [...asset.pages],
       imports: [...manifest.graph.asset(asset.id).imports],
+      ...(asset.kind === 'frame' ? { kind: 'frame', framePrefix: asset.framePrefix ?? null } : {}),
     })),
     bytes: decision.bytes,
     evidence: { ...decision.evidence },

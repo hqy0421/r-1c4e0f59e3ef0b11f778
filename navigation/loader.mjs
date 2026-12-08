@@ -15,7 +15,7 @@ export class ArchiveLoader {
     return 'cold';
   }
 
-  load(entry, reason) {
+  load(entry, reason, options = {}) {
     this.manifest.graph.asset(entry);
     if (this.ready.has(entry)) {
       return Promise.resolve(this.ready.get(entry));
@@ -23,10 +23,12 @@ export class ArchiveLoader {
     if (this.active.has(entry)) {
       return this.active.get(entry);
     }
+    const reader = options.reader ?? 'readPage';
     const url = this.manifest.moduleURL(entry, this.base);
     const attempt = {
       entry,
       reason,
+      reader,
       start: performance.now(),
       finish: null,
       status: 'loading',
@@ -35,8 +37,8 @@ export class ArchiveLoader {
     const job = Promise.resolve()
       .then(() => this.importer(url))
       .then(module => {
-        if (typeof module.readPage !== 'function') {
-          throw new Error('Missing archive page reader for ' + entry);
+        if (typeof module[reader] !== 'function') {
+          throw new Error('Missing archive ' + reader + ' reader for ' + entry);
         }
         this.ready.set(entry, module);
         for (const member of this.manifest.graph.closure(entry)) {

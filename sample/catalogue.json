@@ -85,5 +85,35 @@
       "description": "Find the physical volume and leaf side for a station.",
       "order": 11
     }
+  ],
+  "frames": [
+    {
+      "prefix": "/survey",
+      "entry": "survey-frame",
+      "title": "Survey volume frame",
+      "description": "Companion frame for every sheet under the Survey register.",
+      "order": 1
+    },
+    {
+      "prefix": "/survey/transects",
+      "entry": "transect-frame",
+      "title": "Transect sheet frame",
+      "description": "Nested frame for transect sheets and the Peg plan.",
+      "order": 2
+    },
+    {
+      "prefix": "/sources",
+      "entry": "sources-frame",
+      "title": "Sources volume frame",
+      "description": "Companion frame for every sheet under the Sources register.",
+      "order": 3
+    },
+    {
+      "prefix": "/sources/folios",
+      "entry": "folio-frame",
+      "title": "Folio concordance frame",
+      "description": "Nested frame for folio concordance and station locator sheets.",
+      "order": 4
+    }
   ]
 }

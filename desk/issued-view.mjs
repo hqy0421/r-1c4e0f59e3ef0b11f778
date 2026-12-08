@@ -2,6 +2,7 @@ import {
   element, heading, note, button, formatBytes, metrics, routeButton, panel,
 } from './elements.mjs';
 import { readingTable } from './reader-view.mjs';
+import { framesView } from './frame-view.mjs';
 
 function editionIndex(room, open) {
   return element('ol', { className: 'tree' },
@@ -62,6 +63,7 @@ function publishedPage(desk, run) {
     heading(page.title),
     element('p', { className: 'lead', text: page.summary }),
     metrics(page.metrics),
+    framesView(page.frames),
     page.sections.map(section =>
       element('section', {}, heading(section.title, 3), element('p', { text: section.text })),
     ),

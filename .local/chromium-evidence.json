@@ -1,0 +1,788 @@
+{
+  "recordedAt": "2026-12-08T16:44:50.180Z",
+  "browser": "Chrome/156.0.8078.129",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "build": "b74e52c2a0f49399",
+  "origin": "http://127.0.0.1:45803",
+  "localDelayMs": 140,
+  "requestCount": 7,
+  "stageOrder": [
+    "transects",
+    "levels",
+    "bearings"
+  ],
+  "overlapMs": 140.28082500000005,
+  "coldEntries": [
+    "cover"
+  ],
+  "sharedDependencyResponses": 1,
+  "newRequestsOnWarmOpen": 0,
+  "deniedBeforeVisit": true,
+  "issuedAfterVisit": true,
+  "browserExceptions": 0,
+  "frameReuse": {
+    "generation": 5,
+    "presentations": 5,
+    "active": [
+      "survey-frame"
+    ],
+    "mounted": [
+      {
+        "id": "survey-frame",
+        "prefix": "/survey",
+        "entry": "survey-frame",
+        "disposed": false,
+        "exitCode": null
+      }
+    ],
+    "exits": []
+  },
+  "crossVolume": {
+    "generation": 2,
+    "presentations": 2,
+    "active": [
+      "sources-frame"
+    ],
+    "mounted": [
+      {
+        "id": "sources-frame",
+        "prefix": "/sources",
+        "entry": "sources-frame",
+        "disposed": false,
+        "exitCode": null
+      }
+    ],
+    "exits": [
+      {
+        "id": "survey-frame",
+        "prefix": "/survey",
+        "entry": "survey-frame",
+        "code": "prefix-exit",
+        "reason": "read-frames",
+        "disposed": true,
+        "at": 979.5
+      },
+      {
+        "id": "transect-frame",
+        "prefix": "/survey/transects",
+        "entry": "transect-frame",
+        "code": "prefix-exit",
+        "reason": "read-frames",
+        "disposed": true,
+        "at": 979.5
+      }
+    ]
+  },
+  "cdp": [
+    {
+      "resource": "cover",
+      "requestId": "4535.41",
+      "start": 296736.795599,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/cover.9d6d1920e416.mjs",
+      "status": 200,
+      "finish": 296736.938284,
+      "encoded": 1595
+    },
+    {
+      "resource": "survey",
+      "requestId": "4535.43",
+      "start": 296736.96433,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/survey.a89f600eb7c9.mjs",
+      "status": 200,
+      "finish": 296737.106497,
+      "encoded": 1573
+    },
+    {
+      "resource": "traverse-math",
+      "requestId": "4535.44",
+      "start": 296737.107559,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/traverse-math.4149b8391198.mjs",
+      "status": 200,
+      "finish": 296737.249328,
+      "encoded": 2344
+    },
+    {
+      "resource": "survey-frame",
+      "requestId": "4535.45",
+      "start": 296737.25088,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/survey-frame.4b33a54073da.mjs",
+      "status": 200,
+      "finish": 296737.393658,
+      "encoded": 2342
+    },
+    {
+      "resource": "transects",
+      "requestId": "4535.47",
+      "start": 296737.458696,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/transects.9ec6fc76eeb5.mjs",
+      "status": 200,
+      "finish": 296737.601035,
+      "encoded": 1764
+    },
+    {
+      "resource": "levels",
+      "requestId": "4535.48",
+      "start": 296737.458902,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/levels.bb37a4670617.mjs",
+      "status": 200,
+      "finish": 296737.601189,
+      "encoded": 1859
+    },
+    {
+      "resource": "bearings",
+      "requestId": "4535.49",
+      "start": 296737.603191,
+      "initiator": "script",
+      "url": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/bearings.67970cd92b3f.mjs",
+      "status": 200,
+      "finish": 296737.746081,
+      "encoded": 1920
+    }
+  ],
+  "timings": [
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/cover.9d6d1920e416.mjs",
+      "entryType": "resource",
+      "startTime": 139.19999998807907,
+      "duration": 142.39999997615814,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 139.19999998807907,
+      "domainLookupStart": 139.19999998807907,
+      "domainLookupEnd": 139.19999998807907,
+      "connectStart": 139.19999998807907,
+      "secureConnectionStart": 0,
+      "connectEnd": 139.19999998807907,
+      "requestStart": 140.0999999642372,
+      "responseStart": 281.19999998807907,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 281.19999998807907,
+      "responseEnd": 281.5999999642372,
+      "transferSize": 1631,
+      "encodedBodySize": 1331,
+      "decodedBodySize": 1331,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/survey.a89f600eb7c9.mjs",
+      "entryType": "resource",
+      "startTime": 307.7999999523163,
+      "duration": 142.10000002384186,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 307.7999999523163,
+      "domainLookupStart": 307.7999999523163,
+      "domainLookupEnd": 307.7999999523163,
+      "connectStart": 307.7999999523163,
+      "secureConnectionStart": 0,
+      "connectEnd": 307.7999999523163,
+      "requestStart": 308.5,
+      "responseStart": 449.39999997615814,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 449.39999997615814,
+      "responseEnd": 449.89999997615814,
+      "transferSize": 1609,
+      "encodedBodySize": 1309,
+      "decodedBodySize": 1309,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/traverse-math.4149b8391198.mjs",
+      "entryType": "resource",
+      "startTime": 451,
+      "duration": 141.69999998807907,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 451,
+      "domainLookupStart": 451,
+      "domainLookupEnd": 451,
+      "connectStart": 451,
+      "secureConnectionStart": 0,
+      "connectEnd": 451,
+      "requestStart": 451.5999999642372,
+      "responseStart": 592.2999999523163,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 592.2999999523163,
+      "responseEnd": 592.6999999880791,
+      "transferSize": 2380,
+      "encodedBodySize": 2080,
+      "decodedBodySize": 2080,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/survey-frame.4b33a54073da.mjs",
+      "entryType": "resource",
+      "startTime": 594.2999999523163,
+      "duration": 142.80000001192093,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 594.2999999523163,
+      "domainLookupStart": 594.2999999523163,
+      "domainLookupEnd": 594.2999999523163,
+      "connectStart": 594.2999999523163,
+      "secureConnectionStart": 0,
+      "connectEnd": 594.2999999523163,
+      "requestStart": 595.1999999880791,
+      "responseStart": 736.6999999880791,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 736.6999999880791,
+      "responseEnd": 737.0999999642372,
+      "transferSize": 2378,
+      "encodedBodySize": 2078,
+      "decodedBodySize": 2078,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/transects.9ec6fc76eeb5.mjs",
+      "entryType": "resource",
+      "startTime": 802.0999999642372,
+      "duration": 142.30000001192093,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 802.0999999642372,
+      "domainLookupStart": 802.0999999642372,
+      "domainLookupEnd": 802.0999999642372,
+      "connectStart": 802.0999999642372,
+      "secureConnectionStart": 0,
+      "connectEnd": 802.0999999642372,
+      "requestStart": 803,
+      "responseStart": 943.7999999523163,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 943.7999999523163,
+      "responseEnd": 944.3999999761581,
+      "transferSize": 1800,
+      "encodedBodySize": 1500,
+      "decodedBodySize": 1500,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/levels.bb37a4670617.mjs",
+      "entryType": "resource",
+      "startTime": 802.3999999761581,
+      "duration": 142.19999998807907,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 802.3999999761581,
+      "domainLookupStart": 802.3999999761581,
+      "domainLookupEnd": 802.3999999761581,
+      "connectStart": 802.3999999761581,
+      "secureConnectionStart": 0,
+      "connectEnd": 802.3999999761581,
+      "requestStart": 803.0999999642372,
+      "responseStart": 944.1999999880791,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 944.1999999880791,
+      "responseEnd": 944.5999999642372,
+      "transferSize": 1895,
+      "encodedBodySize": 1595,
+      "decodedBodySize": 1595,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    },
+    {
+      "name": "http://127.0.0.1:45803/runs/9a7c25ed-7f5c-43be-ba94-5124d538bbb5/chunks/bearings.67970cd92b3f.mjs",
+      "entryType": "resource",
+      "startTime": 946.6999999880791,
+      "duration": 142.80000001192093,
+      "navigationId": 9100,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 946.6999999880791,
+      "domainLookupStart": 946.6999999880791,
+      "domainLookupEnd": 946.6999999880791,
+      "connectStart": 946.6999999880791,
+      "secureConnectionStart": 0,
+      "connectEnd": 946.6999999880791,
+      "requestStart": 948.1999999880791,
+      "responseStart": 1089,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 1089,
+      "responseEnd": 1089.5,
+      "transferSize": 1956,
+      "encodedBodySize": 1656,
+      "decodedBodySize": 1656,
+      "responseStatus": 200,
+      "serverTiming": [
+        {}
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "number": 1,
+      "id": "cover",
+      "file": "cover.9d6d1920e416.mjs",
+      "start": 607.245906,
+      "end": 747.768944,
+      "status": 200,
+      "bytes": 1331,
+      "finished": true
+    },
+    {
+      "number": 2,
+      "id": "survey",
+      "file": "survey.a89f600eb7c9.mjs",
+      "start": 775.160033,
+      "end": 915.85848,
+      "status": 200,
+      "bytes": 1309,
+      "finished": true
+    },
+    {
+      "number": 3,
+      "id": "traverse-math",
+      "file": "traverse-math.4149b8391198.mjs",
+      "start": 918.206708,
+      "end": 1058.661842,
+      "status": 200,
+      "bytes": 2080,
+      "finished": true
+    },
+    {
+      "number": 4,
+      "id": "survey-frame",
+      "file": "survey-frame.4b33a54073da.mjs",
+      "start": 1061.879417,
+      "end": 1203.016988,
+      "status": 200,
+      "bytes": 2078,
+      "finished": true
+    },
+    {
+      "number": 5,
+      "id": "transects",
+      "file": "transects.9ec6fc76eeb5.mjs",
+      "start": 1269.64271,
+      "end": 1410.158247,
+      "status": 200,
+      "bytes": 1500,
+      "finished": true
+    },
+    {
+      "number": 6,
+      "id": "levels",
+      "file": "levels.bb37a4670617.mjs",
+      "start": 1269.877422,
+      "end": 1410.247852,
+      "status": 200,
+      "bytes": 1595,
+      "finished": true
+    },
+    {
+      "number": 7,
+      "id": "bearings",
+      "file": "bearings.67970cd92b3f.mjs",
+      "start": 1415.076115,
+      "end": 1555.451844,
+      "status": 200,
+      "bytes": 1656,
+      "finished": true
+    }
+  ],
+  "edition": {
+    "format": 1,
+    "edition": "edition-1",
+    "issued": "2026-12-08T16:44:49.003Z",
+    "build": "b74e52c2a0f49399",
+    "session": "9a7c25ed-7f5c-43be-ba94-5124d538bbb5",
+    "navigation": [
+      {
+        "path": "/",
+        "title": "Field archive",
+        "entry": "cover",
+        "parent": null,
+        "imports": [
+          "cover"
+        ]
+      },
+      {
+        "path": "/survey/levels",
+        "title": "Level reductions",
+        "entry": "levels",
+        "parent": "/",
+        "imports": [
+          "traverse-math",
+          "levels"
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "id": "survey-frame",
+        "prefix": "/survey",
+        "title": "Survey volume frame",
+        "entry": "survey-frame",
+        "file": "survey-frame.4b33a54073da.mjs",
+        "imports": [
+          "survey-frame"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "id": "cover",
+        "file": "cover.9d6d1920e416.mjs",
+        "bytes": 1331,
+        "consumers": [
+          "/"
+        ],
+        "imports": []
+      },
+      {
+        "id": "traverse-math",
+        "file": "traverse-math.4149b8391198.mjs",
+        "bytes": 2080,
+        "consumers": [
+          "/survey/levels"
+        ],
+        "imports": []
+      },
+      {
+        "id": "levels",
+        "file": "levels.bb37a4670617.mjs",
+        "bytes": 1595,
+        "consumers": [
+          "/survey/levels"
+        ],
+        "imports": [
+          "traverse-math"
+        ]
+      },
+      {
+        "id": "survey-frame",
+        "file": "survey-frame.4b33a54073da.mjs",
+        "bytes": 2078,
+        "consumers": [
+          "/survey/levels"
+        ],
+        "imports": [],
+        "kind": "frame",
+        "framePrefix": "/survey"
+      }
+    ],
+    "bytes": 7084,
+    "evidence": {
+      "opened": 3,
+      "confirmed": 7,
+      "unmatched": 0,
+      "received": 11549,
+      "measured": 11549
+    },
+    "limits": {
+      "bytes": 131072,
+      "files": 64
+    }
+  },
+  "deepLink": {
+    "path": "#/survey/transects/peg-book",
+    "modules": [
+      "peg-book",
+      "station-evidence",
+      "survey-frame",
+      "transect-frame",
+      "traverse-math"
+    ],
+    "frames": [
+      "survey-frame",
+      "transect-frame"
+    ],
+    "timings": [
+      {
+        "name": "http://127.0.0.1:45803/runs/03fcd475-5f1e-4f6a-8fc8-a4a900c4b222/chunks/peg-book.a9d9c05022f6.mjs",
+        "entryType": "resource",
+        "startTime": 85.69999998807907,
+        "duration": 141.9000000357628,
+        "navigationId": 3442,
+        "initiatorType": "script",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/javascript",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 85.69999998807907,
+        "domainLookupStart": 85.69999998807907,
+        "domainLookupEnd": 85.69999998807907,
+        "connectStart": 85.69999998807907,
+        "secureConnectionStart": 0,
+        "connectEnd": 85.69999998807907,
+        "requestStart": 86.60000002384186,
+        "responseStart": 227.10000002384186,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 227.10000002384186,
+        "responseEnd": 227.60000002384186,
+        "transferSize": 1593,
+        "encodedBodySize": 1293,
+        "decodedBodySize": 1293,
+        "responseStatus": 200,
+        "serverTiming": [
+          {}
+        ]
+      },
+      {
+        "name": "http://127.0.0.1:45803/runs/03fcd475-5f1e-4f6a-8fc8-a4a900c4b222/chunks/station-evidence.e26c56151fa9.mjs",
+        "entryType": "resource",
+        "startTime": 228.89999997615814,
+        "duration": 142.20000004768372,
+        "navigationId": 3442,
+        "initiatorType": "script",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/javascript",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 228.89999997615814,
+        "domainLookupStart": 228.89999997615814,
+        "domainLookupEnd": 228.89999997615814,
+        "connectStart": 228.89999997615814,
+        "secureConnectionStart": 0,
+        "connectEnd": 228.89999997615814,
+        "requestStart": 230,
+        "responseStart": 370.60000002384186,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 370.60000002384186,
+        "responseEnd": 371.10000002384186,
+        "transferSize": 1519,
+        "encodedBodySize": 1219,
+        "decodedBodySize": 1219,
+        "responseStatus": 200,
+        "serverTiming": [
+          {}
+        ]
+      },
+      {
+        "name": "http://127.0.0.1:45803/runs/03fcd475-5f1e-4f6a-8fc8-a4a900c4b222/chunks/traverse-math.4149b8391198.mjs",
+        "entryType": "resource",
+        "startTime": 229.10000002384186,
+        "duration": 142.19999998807907,
+        "navigationId": 3442,
+        "initiatorType": "script",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/javascript",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 229.10000002384186,
+        "domainLookupStart": 229.10000002384186,
+        "domainLookupEnd": 229.10000002384186,
+        "connectStart": 229.10000002384186,
+        "secureConnectionStart": 0,
+        "connectEnd": 229.10000002384186,
+        "requestStart": 230.10000002384186,
+        "responseStart": 370.89999997615814,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 370.89999997615814,
+        "responseEnd": 371.30000001192093,
+        "transferSize": 2380,
+        "encodedBodySize": 2080,
+        "decodedBodySize": 2080,
+        "responseStatus": 200,
+        "serverTiming": [
+          {}
+        ]
+      },
+      {
+        "name": "http://127.0.0.1:45803/runs/03fcd475-5f1e-4f6a-8fc8-a4a900c4b222/chunks/survey-frame.4b33a54073da.mjs",
+        "entryType": "resource",
+        "startTime": 374.60000002384186,
+        "duration": 143.0999999642372,
+        "navigationId": 3442,
+        "initiatorType": "script",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/javascript",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 374.60000002384186,
+        "domainLookupStart": 374.60000002384186,
+        "domainLookupEnd": 374.60000002384186,
+        "connectStart": 374.60000002384186,
+        "secureConnectionStart": 0,
+        "connectEnd": 374.60000002384186,
+        "requestStart": 376.10000002384186,
+        "responseStart": 516.8999999761581,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 516.8999999761581,
+        "responseEnd": 517.6999999880791,
+        "transferSize": 2378,
+        "encodedBodySize": 2078,
+        "decodedBodySize": 2078,
+        "responseStatus": 200,
+        "serverTiming": [
+          {}
+        ]
+      },
+      {
+        "name": "http://127.0.0.1:45803/runs/03fcd475-5f1e-4f6a-8fc8-a4a900c4b222/chunks/transect-frame.124734faff06.mjs",
+        "entryType": "resource",
+        "startTime": 374.89999997615814,
+        "duration": 142.9000000357628,
+        "navigationId": 3442,
+        "initiatorType": "script",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "contentType": "text/javascript",
+        "contentEncoding": "",
+        "workerStart": 0,
+        "workerRouterEvaluationStart": 0,
+        "workerCacheLookupStart": 0,
+        "workerMatchedSourceType": "",
+        "workerFinalSourceType": "",
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 374.89999997615814,
+        "domainLookupStart": 374.89999997615814,
+        "domainLookupEnd": 374.89999997615814,
+        "connectStart": 374.89999997615814,
+        "secureConnectionStart": 0,
+        "connectEnd": 374.89999997615814,
+        "requestStart": 376.19999998807907,
+        "responseStart": 517.5,
+        "firstInterimResponseStart": 0,
+        "finalResponseHeadersStart": 517.5,
+        "responseEnd": 517.8000000119209,
+        "transferSize": 2348,
+        "encodedBodySize": 2048,
+        "decodedBodySize": 2048,
+        "responseStatus": 200,
+        "serverTiming": [
+          {}
+        ]
+      }
+    ]
+  }
+}

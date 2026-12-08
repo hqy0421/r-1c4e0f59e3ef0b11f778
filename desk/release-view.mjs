@@ -42,15 +42,28 @@ function decisionPanel(decision) {
     formatBytes(page.bytes),
   ]);
   const assets = decision.assets.map(asset => [
-    asset.id,
+    asset.id + (asset.kind === 'frame' ? ' · frame' : ''),
     formatBytes(asset.bytes),
     asset.pages.join(' · '),
+  ]);
+  const frameRows = (decision.frames ?? []).map(frame => [
+    element('code', { text: frame.id }),
+    frame.prefix,
+    frame.entry,
+    (frame.pages ?? []).length + ' sheets',
   ]);
   return panel(
     heading(decision.admitted ? 'Admission passed' : 'Edition held'),
     problems,
     table(['Page', 'Opened', 'Confirmed modules', 'Closure'], pages, 'Selected catalogue'),
+    frameRows.length
+      ? table(['Frame', 'Prefix', 'Module', 'Attached pages'], frameRows, 'Volume frames requested by this edition')
+      : null,
     table(['Module', 'Size', 'Required by'], assets, 'Delivery allocation'),
+    metrics([
+      { label: 'Frame footprint', value: formatBytes(decision.frameBytes ?? 0) },
+      { label: 'Shared page bytes', value: formatBytes(decision.sharedBytes ?? 0) },
+    ]),
   );
 }
 
